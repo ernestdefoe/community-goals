@@ -4,8 +4,8 @@ namespace ErnestDefoe\CommunityGoals\Tests\integration\api;
 
 use Carbon\Carbon;
 use ErnestDefoe\CommunityGoals\Goal;
-use ErnestDefoe\CommunityGoals\Recount;
 use ErnestDefoe\CommunityGoals\Job\SyncScope;
+use ErnestDefoe\CommunityGoals\Recount;
 use ErnestDefoe\CommunityGoals\Tally;
 use Flarum\Discussion\Discussion;
 use Flarum\Extend\ExtenderInterface;
@@ -215,6 +215,7 @@ class ConcurrencyTest extends TestCase
             $this->fail('The job counted while another writer held the goal.');
         } catch (LockTimeoutException) {
         }
+
         // Recount waits for it too.
         try {
             $this->app()->getContainer()->make(Recount::class)->run(Goal::query()->findOrFail($goal));

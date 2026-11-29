@@ -45,7 +45,7 @@ class LocaleParamsTest extends TestCase
     {
         $legend = Yaml::parseFile(__DIR__.'/../../locale/en.yml')['ernestdefoe-community-goals']['forum']['form']['fields'];
         preg_match_all("/'\\{(\\w+)\\}' =>/", file_get_contents(__DIR__.'/../../src/Reward/Announcement.php'), $filled);
-        preg_match("/const FIELDS = \\[([^\\]]+)\\]/", file_get_contents(__DIR__.'/../../js/src/forum/components/GoalModal.tsx'), $js);
+        preg_match('/const FIELDS = \\[([^\\]]+)\\]/', file_get_contents(__DIR__.'/../../js/src/forum/components/GoalModal.tsx'), $js);
         preg_match_all("/'(\\w+)'/", $js[1] ?? '', $passed);
 
         $named = array_keys($legend);
