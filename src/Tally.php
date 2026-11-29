@@ -5,8 +5,8 @@ namespace ErnestDefoe\CommunityGoals;
 use Carbon\Carbon;
 use ErnestDefoe\CommunityGoals\Job\CompleteGoal;
 use ErnestDefoe\CommunityGoals\Job\SyncScope;
-use Illuminate\Contracts\Cache\LockTimeoutException;
 use Illuminate\Contracts\Cache\LockProvider;
+use Illuminate\Contracts\Cache\LockTimeoutException;
 use Illuminate\Contracts\Cache\Repository as Cache;
 use Illuminate\Contracts\Queue\Queue;
 use Illuminate\Database\ConnectionInterface;
@@ -165,6 +165,7 @@ class Tally
         $goalIds = array_map(fn (Goal $g) => $g->id, $goals);
 
         $this->inSync = true;
+
         try {
             // Retried on a lock conflict (deadlock, MariaDB 1020): each attempt re-reads the ledger.
             $this->serially(
@@ -207,6 +208,7 @@ class Tally
         $goalIds = array_values(array_unique($goalIds));
         sort($goalIds);
         $held = [];
+
         try {
             foreach ($goalIds as $goalId) {
                 $lock = $store->lock('community-goals.goal.'.$goalId, self::LOCK_SECONDS);

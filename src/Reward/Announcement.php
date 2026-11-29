@@ -2,8 +2,8 @@
 
 namespace ErnestDefoe\CommunityGoals\Reward;
 
-use ErnestDefoe\CommunityGoals\Integrations;
 use ErnestDefoe\CommunityGoals\Goal;
+use ErnestDefoe\CommunityGoals\Integrations;
 use ErnestDefoe\CommunityGoals\Present;
 use Flarum\Api\JsonApi;
 use Flarum\Api\Resource\DiscussionResource;

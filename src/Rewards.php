@@ -103,6 +103,7 @@ class Rewards
             if (isset($state[$kind])) {
                 continue; // Already done: a retried job hands nothing out twice.
             }
+
             try {
                 $reward = $this->kind((string) $kind);
                 $state[$kind] = $reward ? $reward->apply($goal, (array) $config) : ['skipped' => 'unavailable'];
@@ -133,6 +134,7 @@ class Rewards
             if (! $until || ! empty($done['ended']) || (! $all && $until > $now)) {
                 continue;
             }
+
             try {
                 $this->kind((string) $kind)?->revert($goal, $done);
             } catch (\Throwable $e) {

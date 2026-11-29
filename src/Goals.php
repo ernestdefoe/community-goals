@@ -247,6 +247,7 @@ class Goals
         if (! is_string($value) || $value === '') {
             return null;
         }
+
         try {
             return Carbon::parse($value)->utc()->startOfMinute();
         } catch (\Throwable) {

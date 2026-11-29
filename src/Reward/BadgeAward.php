@@ -3,10 +3,10 @@
 namespace ErnestDefoe\CommunityGoals\Reward;
 
 use ErnestDefoe\CommunityGoals\Goal;
+use Flarum\User\User;
 use FoF\Badges\Badge;
 use FoF\Badges\BadgeAwarder;
 use FoF\Badges\UserBadge;
-use Flarum\User\User;
 use Illuminate\Database\ConnectionInterface;
 use Symfony\Contracts\Translation\TranslatorInterface;
 

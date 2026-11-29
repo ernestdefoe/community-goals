@@ -2,8 +2,8 @@
 
 namespace ErnestDefoe\CommunityGoals;
 
-use Flarum\User\User;
 use Carbon\Carbon;
+use Flarum\User\User;
 use Illuminate\Contracts\Cache\Repository;
 
 /**

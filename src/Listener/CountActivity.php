@@ -6,13 +6,13 @@ use ErnestDefoe\CommunityGoals\Goal;
 use ErnestDefoe\CommunityGoals\Tally;
 use Flarum\Approval\Event\PostWasApproved;
 use Flarum\Discussion\Event as DiscussionEvent;
-use FoF\MergeDiscussions\Events\DiscussionWasMerged;
 use Flarum\Likes\Event\PostWasLiked;
 use Flarum\Likes\Event\PostWasUnliked;
 use Flarum\Post\Event as PostEvent;
 use Flarum\Post\Post;
 use Flarum\Tags\Event\DiscussionWasTagged;
 use Flarum\User\Event as UserEvent;
+use FoF\MergeDiscussions\Events\DiscussionWasMerged;
 use Illuminate\Contracts\Events\Dispatcher;
 use Illuminate\Database\ConnectionInterface;
 use Psr\Log\LoggerInterface;
@@ -85,7 +85,7 @@ class CountActivity
      * flarum/tags. Re-tagged: a tag goal gains or loses it, and a move into (or
      * out of) a staff-only tag changes what a member can read, so every metric
      * looks again. (Changing a TAG's permissions moves nothing by itself: that
-     * needs a Recount.)
+     * needs a Recount.).
      */
     public function tagged(DiscussionWasTagged $event): void
     {
