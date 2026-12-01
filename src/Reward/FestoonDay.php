@@ -4,8 +4,8 @@ namespace ErnestDefoe\CommunityGoals\Reward;
 
 use Carbon\Carbon;
 use ErnestDefoe\CommunityGoals\Goal;
-use Ernestdefoe\Festoon\Config;
-use Ernestdefoe\Festoon\Look\Catalogue;
+use ErnestDefoe\Festoon\Config;
+use ErnestDefoe\Festoon\Look\Catalogue;
 use Flarum\Settings\SettingsRepositoryInterface;
 use Symfony\Contracts\Translation\TranslatorInterface;
 

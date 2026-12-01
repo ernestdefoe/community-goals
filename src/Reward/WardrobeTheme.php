@@ -4,7 +4,7 @@ namespace ErnestDefoe\CommunityGoals\Reward;
 
 use Carbon\Carbon;
 use ErnestDefoe\CommunityGoals\Goal;
-use Ernestdefoe\Wardrobe\ThemeRegistry;
+use ErnestDefoe\Wardrobe\ThemeRegistry;
 use Flarum\Settings\SettingsRepositoryInterface;
 
 /**
