@@ -35,7 +35,7 @@ export default class GoalBar extends Component<Attrs> {
           <span
             className={classList('GoalBar-tick', fill >= step && 'is-passed')}
             data-step={step}
-            style={{ left: `${step}%` }}
+            style={{ 'inset-inline-start': `${step}%` }}
             title={extractText(t('goal.milestone', { percent: step }))}
           />
         ))}

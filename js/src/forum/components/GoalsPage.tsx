@@ -228,7 +228,7 @@ export default class GoalsPage extends Page {
       <GoalBar goal={goal} />,
       <div className="GoalPanel-steps" aria-hidden="true">
         {[25, 50, 75, 100].map((step) => (
-          <span className={classList(goal.milestone >= step && 'is-passed')} style={{ left: `${step}%` }}>
+          <span className={classList(goal.milestone >= step && 'is-passed')} style={{ 'inset-inline-start': `${step}%` }}>
             {step}%
           </span>
         ))}

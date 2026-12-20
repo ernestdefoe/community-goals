@@ -63,9 +63,16 @@
 
 .GoalBar-tick,
 .GoalBar-flag {
+  // Placed from the start edge (inset-inline-start), then centred on that point: the shift is
+  // leftward left to right, rightward right to left.
+  --cg-center: -50%;
   position: absolute;
   top: 50%;
-  transform: translate(-50%, -50%);
+  transform: translate(var(--cg-center), -50%);
+
+  &:dir(rtl) {
+    --cg-center: 50%;
+  }
 }
 
 .GoalBar-tick {
@@ -86,7 +93,7 @@
 }
 
 .GoalBar-flag {
-  left: 100%;
+  inset-inline-start: 100%;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -146,7 +153,7 @@
 
 @keyframes GoalPop {
   from {
-    transform: translate(-50%, -50%) scale(0.4);
+    transform: translate(var(--cg-center, -50%), -50%) scale(0.4);
   }
 }
 
@@ -179,7 +186,8 @@ html:not(#x-hi) a.GoalCard,
   position: relative;
   display: block;
   min-width: 0;
-  padding: 14px 30px 12px 16px;
+  padding-block: 14px 12px;
+  padding-inline: 16px 30px;
   border-radius: 14px;
   color: var(--text-color);
   text-decoration: none;
@@ -407,7 +415,7 @@ html:not(#x-hi) a.GoalCard--done {
 
   .icon {
     color: var(--primary-color);
-    margin-right: 4px;
+    margin-inline-end: 4px;
   }
 }
 
@@ -475,7 +483,7 @@ html:not(#x-hi) a.GoalCard--done {
   }
 
   .GoalBar {
-    margin-right: 16px;
+    margin-inline-end: 16px;
   }
 }
 
@@ -603,7 +611,7 @@ html:not(#x-hi) a.GoalTag {
 .GoalPanel-steps {
   position: relative;
   height: 18px;
-  margin-right: 16px;
+  margin-inline-end: 16px;
   font-size: 11px;
   font-weight: 600;
   color: var(--muted-color);
@@ -616,6 +624,15 @@ html:not(#x-hi) a.GoalTag {
 
     &:last-child {
       transform: translateX(-100%);
+    }
+
+    // Placed from the start edge: in a right-to-left forum the labels shift the other way.
+    &:dir(rtl) {
+      transform: translateX(50%);
+
+      &:last-child {
+        transform: translateX(100%);
+      }
     }
 
     &.is-passed {
@@ -681,7 +698,7 @@ html:not(#x-hi) a.GoalTag {
 
 .GoalPanel-faces {
   display: flex;
-  padding-left: 8px;
+  padding-inline-start: 8px;
 
   &:empty {
     display: none;
@@ -690,7 +707,7 @@ html:not(#x-hi) a.GoalTag {
 
 .GoalPanel-face {
   position: relative;
-  margin-left: -8px;
+  margin-inline-start: -8px;
 
   .Avatar {
     --size: 30px;
@@ -701,7 +718,7 @@ html:not(#x-hi) a.GoalTag {
 
 .GoalPanel-medal {
   position: absolute;
-  right: -4px;
+  inset-inline-end: -4px;
   bottom: -4px;
   font-size: 12px;
   line-height: 1;
@@ -737,8 +754,8 @@ html:not(#x-hi) .Button.GoalPanel-all {
   flex: none;
 
   .Dropdown-menu {
-    right: 0;
-    left: auto;
+    inset-inline-end: 0;
+    inset-inline-start: auto;
   }
 }
 
@@ -806,7 +823,7 @@ html:not(#x-hi) .GoalControls-delete {
   color: var(--muted-color);
 
   .GoalStatus {
-    margin-right: 6px;
+    margin-inline-end: 6px;
   }
 }
 
@@ -842,6 +859,10 @@ html:not(#x-hi) .GoalControls-delete {
 
     .is-reached & {
       background: linear-gradient(90deg, #f59e0b, #fcd34d);
+
+      &:dir(rtl) {
+        background: linear-gradient(270deg, #f59e0b, #fcd34d);
+      }
     }
   }
 }
@@ -878,7 +899,7 @@ html:not(#x-hi) .GoalControls-delete {
     order: 3;
     flex-direction: row;
     align-items: center;
-    padding-left: 46px;
+    padding-inline-start: 46px;
 
     .GoalHistory-bar {
       flex: 1;
